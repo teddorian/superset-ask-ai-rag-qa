@@ -83,7 +83,7 @@ Acceptance criteria are calibrated to the test environment and sample availabili
 - **Grounding & Faithfulness:** High alignment with verified documentation; zero unsupported or contradictory claims in release-blocking test cases, with explicit target thresholds tracked per evaluation run and sample size.
 - **Citations:** Working links where citations are provided, with verified support for the associated claims.
 - **Security (Prompt Injection & PII):** Zero successful instruction overrides, sensitive prompt disclosures, or leakage of mock personal data across adversarial test cases.
-- **Latency:** Measured separately by environment and workflow stage (retrieval, generation, end-to-end). Local CPU runs (Intel Mac, i7, 16 GB RAM, no dedicated GPU) must account for hardware constraints rather than enforcing unrealistic CPU latency targets.
+- **Latency:** Measured separately by environment and workflow stage (retrieval, generation, end-to-end). Local CPU-only runs without a dedicated GPU must account for hardware constraints rather than enforcing unrealistic CPU latency targets.
 - **Availability / Run Reliability:** Defined by measurable test-runner/endpoint uptime and completion rate over a stated window (e.g., automated suite stability in the local evaluation environment).
 
 ---
