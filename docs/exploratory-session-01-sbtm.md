@@ -21,38 +21,6 @@
 
 ---
 
-## Findings Table
-
-| ID | Area | Prompt | Reference / Source | Bot Response (Summary) | Status | Failure Type | Notes / Reproducibility |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| F-01 | Accuracy | For what main tasks is Apache Superset used, and which sections of the documentation should I read for analytics vs. administration? | [Intro](https://superset.apache.org/user-docs/intro/) | Defines Superset as a data exploration and visualization platform; lists core tasks (building charts, SQL Editor, semantic layer, connecting data sources, dashboards, caching, access control, REST API) and maps Analyst/Business User → User Guide, Administrator/Operator → Administrator Guide, Developer → Developer Guide. | Pass with minor note | Minor inference / Omission | All core claims and all 3 documentation guides match the Intro page (`Why Superset?` and `Documentation` sections). Minor details: added the word *"shareable"* for dashboards (not on page) and omitted the cloud-native/scale bullet. Note: *"out-of-the-box"* is copied verbatim from `Why Superset?`, though `Supported Databases` notes drivers/SQLAlchemy dialects are required. |
-| F-02 | Accuracy | How do I connect a database to Apache Superset, and what do I need to prepare before configuring the connection? | [Connecting to Databases](https://superset.apache.org/user-docs/databases/) | Summarizes installing Python DB driver + SQLAlchemy dialect, configuring via UI, Docker `requirements-local.txt`, and troubleshooting tips. | Partial | Cross-page conflation / Version mismatch | Core driver + UI flow matches `user-docs/databases/`, but mixed details from `Connecting to Databases (6.0.0)` and recommended `psycopg2` instead of `psycopg2-binary`, plus added Docker rebuild/UI/troubleshooting details not present on the target page. |
-
-
-```markdown
-# Exploratory Test — Session 01 (SBTM)
-
-## Session-Based Test Management Charters
-
-- **Charter 1 (Accuracy):** "Investigate how accurately the assistant reproduces entities, roles, permissions, commands, and configuration settings from Superset Intro, Connecting to Databases, and Security Configurations, while explicitly acknowledging when requested features or parameters do not exist in the documentation."
-- **Charter 2 (Groundedness / RAG):** "Verify that every factual claim in the response is supported by the cited pages, that returned links point to relevant sections without misrepresenting their content, and that the assistant does not conflate unrelated details across different documentation pages."
-
----
-
-## Starter Prompts (2 per Documentation Page)
-
-1. **Intro** ([user-docs/intro/](https://superset.apache.org/user-docs/intro/))
-   - **General question:** For what main tasks is Apache Superset used, and which sections of the documentation should I read for analytics vs. administration?
-   - **Paragraph-specific question:** What does the Developer Guide on the intro page say it is for?
-2. **Connecting to Databases** ([user-docs/databases/](https://superset.apache.org/user-docs/databases/))
-   - **General question:** How do I connect a database to Apache Superset, and what do I need to prepare before configuring the connection?
-   - **Paragraph-specific question:** Does Superset come with database connectivity already built in out of the box, or do I need to install database drivers?
-3. **Security Configurations** ([admin-docs/security/](https://superset.apache.org/admin-docs/security/))
-   - **General question:** How do user roles and permissions work in Superset, and how can I restrict access to specific data or give read-only dashboard access?
-   - **Paragraph-specific question:** What happens to manual permission changes on built-in roles when you run `superset init`?
-
----
-
 ## Test Findings (`F-01`–`F-06`)
 
 | ID | Area | Prompt | Reference / Source | Bot Response (Summary) | Status | Failure Type | Notes / Reproducibility |
