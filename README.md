@@ -16,7 +16,10 @@ Independent QA evaluation project assessing response accuracy, documentation gro
 - [Master Test Plan](docs/master-test-plan.md) — dual-environment architecture, risk matrix, RAG evaluation strategy, acceptance criteria, and failure taxonomy.
 - [Exploratory Test — Session 01](docs/exploratory-session-01-sbtm.md) — SBTM charters, test cases (`F-01`–`F-06`), PROOF debrief, and accuracy/groundedness rubric.
 
+---
+
 ## Status
 
-- **Completed:** Dual-environment test plan, evaluation rubric, and initial manual/exploratory RAG check (`Session 01`).
-- **Next:** Expand negative/out-of-scope prompts, promote `F-02` and `F-06` into a regression/golden set, and wire automated batch runs.
+**Work in progress — Baseline completed (`Session 01`).**
+
+The `Master Test Plan` defines the full target scope (accuracy, groundedness, security, multilingual, and automated regression). This repository currently reflects **Iteration 1**: baseline exploratory verification of 3 English documentation pages. Subsequent sessions will expand coverage to negative/out-of-scope prompts, prompt injection, Ukrainian queries, and local `promptfoo` automation.
