@@ -14,7 +14,7 @@ Independent QA evaluation project assessing response accuracy, documentation gro
 ## Repository Structure
 
 - [Master Test Plan](docs/master-test-plan.md) — dual-environment architecture, risk matrix, RAG evaluation strategy, acceptance criteria, and failure taxonomy.
-- [Exploratory Test — Session 01](docs/exploratory-session-01.md) — SBTM charters, test cases (`F-01`–`F-06`), PROOF debrief, and accuracy/groundedness rubric.
+- [Exploratory Test — Session 01](docs/exploratory-session-01-sbtm.md) — SBTM charters, test cases (`F-01`–`F-06`), PROOF debrief, and accuracy/groundedness rubric.
 
 ## Status
 
